@@ -41,24 +41,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative w-full overflow-hidden" style={{ background: '#faf8f4' }}>
-      {/* Azulejos decorativos esquina superior izquierda */}
-      <div
-        className="absolute top-0 left-0 w-32 h-32 md:w-48 md:h-48 opacity-15 pointer-events-none"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%23003580'/%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='10' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='10' y1='30' x2='50' y2='30' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='30' y1='10' x2='30' y2='50' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='16' y1='16' x2='44' y2='44' stroke='%23fff' stroke-width='1'/%3E%3Cline x1='44' y1='16' x2='16' y2='44' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E")`,
-          backgroundSize: '60px 60px',
-        }}
-      />
-
-      {/* Azulejos decorativos esquina inferior derecha */}
-      <div
-        className="absolute bottom-0 right-0 w-32 h-32 md:w-48 md:h-48 opacity-10 pointer-events-none"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%23003580'/%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='10' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='10' y1='30' x2='50' y2='30' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='30' y1='10' x2='30' y2='50' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")`,
-          backgroundSize: '60px 60px',
-        }}
-      />
+    <section className="relative w-full overflow-hidden bg-transparent">
 
       {/* Franja decorativa superior en azul */}
       <div className="w-full h-2" style={{ background: 'linear-gradient(90deg, #003580, #C9A84C, #003580)' }} />
@@ -67,7 +50,7 @@ export default function HeroSection() {
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-16 flex flex-col lg:flex-row items-center gap-8 lg:gap-12 min-h-[600px]">
 
         {/* ===== COLUMNA IZQUIERDA: Texto + Contador ===== */}
-        <div className="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
+        <div className="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1 bg-white/85 backdrop-blur-md p-8 md:p-10 rounded-[2rem] shadow-[0_8px_30px_rgba(0,35,102,0.08)] border border-white/60">
 
           {/* Badge edición */}
           <div className="mb-5">
@@ -171,13 +154,13 @@ export default function HeroSection() {
               className="flex-1 py-4 px-6 rounded-xl font-bold text-white text-base transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
               style={{ background: 'linear-gradient(135deg, #003580, #0051c4)' }}
             >
-              🎯 Comienza a Votar
+              Comienza a Votar
             </button>
             <button
               className="flex-1 py-4 px-6 rounded-xl font-bold text-base transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 border-2"
               style={{ color: '#003580', borderColor: '#003580', background: 'transparent' }}
             >
-              📚 Las Bases
+              Las Bases
             </button>
           </div>
         </div>

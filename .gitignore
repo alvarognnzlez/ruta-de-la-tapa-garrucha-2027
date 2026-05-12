@@ -59,3 +59,12 @@ temp/
 # Variables privadas
 private/
 secrets/
+
+/generated/prisma
+
+# PocketBase
+pocketbase_dir/
+pb_data/
+*.db
+*.db-shm
+*.db-wal

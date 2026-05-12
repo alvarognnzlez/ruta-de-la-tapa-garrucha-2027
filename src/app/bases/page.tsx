@@ -29,7 +29,7 @@ export default function BasesPage() {
 
         <div className="max-w-3xl mx-auto space-y-6 mb-14">
           {bases.map((base) => (
-            <div key={base.num} className="card p-8 flex gap-6 items-start">
+            <div key={base.num} className="card p-8 flex gap-6 items-start transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:-translate-y-1">
               <div
                 className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg"
                 style={{ background: 'linear-gradient(135deg, #002366, #0047ab)' }}

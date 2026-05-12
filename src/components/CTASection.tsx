@@ -14,7 +14,7 @@ export default function CTASection() {
   ];
 
   return (
-    <section className="section bg-neutral">
+    <section className="section bg-transparent">
       <div className="container-main">
         <div className="grid-wide">
           {/* Contenido de la izquierda */}
@@ -37,14 +37,14 @@ export default function CTASection() {
             </div>
 
             <button className="btn-primary text-lg px-10 py-4 inline-block">
-              📝 Registrate Gratis
+              Registrate Gratis
             </button>
           </div>
 
           {/* Tarjeta informativa de la derecha */}
           <div className="card p-8 md:p-10 bg-gradient-to-br from-primary to-primary-light text-white">
-            <h3 className="text-2xl md:text-3xl font-bold mb-6">
-              🎯 Proceso Simplificado
+            <h3 className="text-2xl md:text-3xl font-bold mb-6 text-white">
+              Proceso Simplificado
             </h3>
 
             <div className="space-y-6">
@@ -53,7 +53,7 @@ export default function CTASection() {
                   1
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg mb-1">Regístrate</h4>
+                  <h4 className="font-bold text-lg mb-1 text-white">Regístrate</h4>
                   <p className="text-sm text-gray-100">Email + verificación</p>
                 </div>
               </div>
@@ -63,7 +63,7 @@ export default function CTASection() {
                   2
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg mb-1">Explora los Bares</h4>
+                  <h4 className="font-bold text-lg mb-1 text-white">Explora los Bares</h4>
                   <p className="text-sm text-gray-100">Usa el mapa o busca por tipo</p>
                 </div>
               </div>
@@ -73,7 +73,7 @@ export default function CTASection() {
                   3
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg mb-1">Escanea & Prueba</h4>
+                  <h4 className="font-bold text-lg mb-1 text-white">Escanea y Prueba</h4>
                   <p className="text-sm text-gray-100">QR en cada bar</p>
                 </div>
               </div>
@@ -83,7 +83,7 @@ export default function CTASection() {
                   4
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg mb-1">Vota & Gana</h4>
+                  <h4 className="font-bold text-lg mb-1 text-white">Vota y Gana</h4>
                   <p className="text-sm text-gray-100">5 votos = participación</p>
                 </div>
               </div>
@@ -91,7 +91,7 @@ export default function CTASection() {
 
             <div className="mt-8 pt-8 border-t border-white border-opacity-20">
               <p className="text-sm text-gray-100 mb-4">
-                🏆 Los 10 mejores participantes entrarán al sorteo del viaje
+                Los 10 mejores participantes entrarán al sorteo del viaje
               </p>
               <button className="w-full btn-secondary">
                 Comenzar Ahora →

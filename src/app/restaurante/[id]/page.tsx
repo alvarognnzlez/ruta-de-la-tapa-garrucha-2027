@@ -1,5 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
+import fs from 'fs';
+import path from 'path';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
@@ -48,23 +50,29 @@ export default function RestaurantePage({ params }: { params: { id: string } }) 
 
           {/* Columna izquierda: foto y descripción */}
           <div>
-            {/* Foto de la tapa (placeholder) */}
+            {/* Foto del Local */}
             <div style={{
-              width: '100%', aspectRatio: '4/3', background: 'linear-gradient(135deg,#edf3fc,#dce8f8)',
-              borderRadius: 16, display: 'flex', flexDirection: 'column', alignItems: 'center',
-              justifyContent: 'center', gap: 12, marginBottom: 24, border: `3px dashed ${color}55`,
+              width: '100%', aspectRatio: '4/3', borderRadius: 16, overflow: 'hidden', marginBottom: 24, boxShadow: '0 8px 30px rgba(0,0,0,0.1)'
             }}>
-              <span style={{ fontSize: 56 }}>
-                {r.categoria === 'puerto' ? '⚓' : r.categoria === 'centro' ? '🍽️' : r.categoria === 'chiringuito' ? '🏖️' : '🍦'}
-              </span>
-              <div style={{ textAlign: 'center' }}>
-                <p style={{ color: '#aaa', fontSize: 14, fontFamily: 'Montserrat,sans-serif', fontWeight: 700, margin: 0 }}>
-                  Foto de la tapa
-                </p>
-                <p style={{ color: '#bbb', fontSize: 12, fontFamily: 'Montserrat,sans-serif', margin: '4px 0 0' }}>
-                  Próximamente
-                </p>
-              </div>
+              {fs.existsSync(path.join(process.cwd(), 'public', 'locales', `${r.id}.jpg`)) ? (
+                <img 
+                  src={`/locales/${r.id}.jpg`} 
+                  alt={`Fachada o plato de ${r.nombre}`} 
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              ) : (
+                <div style={{
+                  width: '100%', height: '100%', background: 'linear-gradient(135deg,#edf3fc,#dce8f8)',
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12
+                }}>
+                  <span style={{ fontSize: 56 }}>
+                    {r.categoria === 'puerto' ? '⚓' : r.categoria === 'centro' ? '🍽️' : r.categoria === 'chiringuito' ? '🏖️' : '🍦'}
+                  </span>
+                  <p style={{ color: '#aaa', fontSize: 14, fontFamily: 'Montserrat,sans-serif', fontWeight: 700, margin: 0 }}>
+                    Foto no disponible
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* Descripción */}

@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { RESTAURANTES, CATEGORIA_LABELS, CATEGORIA_COLORS, Categoria } from '@/data/restaurantes';
 import Link from 'next/link';
+import ScrollReveal from '@/components/ScrollReveal';
 
 const MapaInteractivo = dynamic(() => import('@/components/MapaInteractivo'), {
   ssr: false,
@@ -80,65 +81,81 @@ export default function MapaPage() {
         </div>
 
         {/* MAPA */}
-        <div style={{ marginBottom: 48 }}>
-          <MapaInteractivo />
-          <p style={{ textAlign: 'center', marginTop: 10, fontSize: 13, color: '#888', fontFamily: '"Playfair Display",serif' }}>
-            💡 Pasa el ratón sobre un punto para ver el nombre · Haz clic para ver la tapa
-          </p>
-        </div>
+        <ScrollReveal direction="up" delay={0.1}>
+          <div style={{ marginBottom: 48 }}>
+            <MapaInteractivo />
+            <p style={{ textAlign: 'center', marginTop: 10, fontSize: 13, color: '#888', fontFamily: '"Playfair Display",serif' }}>
+            Pasa el ratón sobre un punto para ver el nombre · Haz clic para ver la tapa
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Lista de establecimientos */}
         <h2 style={{ color: '#002366', fontFamily: '"Playfair Display",serif', marginBottom: 24, fontSize: 28 }}>
           Lista de Participantes
         </h2>
         <div className="grid-cards">
-          {filtrados.map(r => (
-            <Link
-              key={r.id}
-              href={`/restaurante/${r.id}`}
-              style={{ textDecoration: 'none' }}
-            >
-              <div className="card card-hover p-6" style={{ height: '100%' }}>
-                {/* Cabecera coloreada */}
-                <div style={{ height: 6, background: CATEGORIA_COLORS[r.categoria], borderRadius: '8px 8px 0 0', margin: '-24px -24px 16px' }} />
+          {filtrados.map((r, i) => (
+            <ScrollReveal key={r.id} direction="up" delay={(i % 6) * 0.1}>
+              <Link
+                href={`/restaurante/${r.id}`}
+                style={{ textDecoration: 'none', display: 'block', height: '100%' }}
+              >
+                <div className="card card-hover p-6" style={{ height: '100%' }}>
+                  {/* Cabecera coloreada */}
+                  <div style={{ height: 6, background: CATEGORIA_COLORS[r.categoria], borderRadius: '8px 8px 0 0', margin: '-24px -24px 16px' }} />
 
-                {/* Foto placeholder */}
-                <div style={{
-                  width: '100%', height: 140, background: '#edf3fc', borderRadius: 8, marginBottom: 14,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 6,
-                }}>
-                  <span style={{ fontSize: 36 }}>
-                    {r.categoria === 'puerto' ? '⚓' : r.categoria === 'centro' ? '🏛️' : r.categoria === 'chiringuito' ? '🏖️' : '🍦'}
-                  </span>
-                  <span style={{ fontSize: 11, color: '#aaa', fontFamily: 'Montserrat,sans-serif' }}>Foto próximamente</span>
-                </div>
-
-                {/* Badge categoría */}
-                <span style={{
-                  display: 'inline-block', padding: '3px 10px', borderRadius: 20, fontSize: 11,
-                  background: CATEGORIA_COLORS[r.categoria] + '18',
-                  color: CATEGORIA_COLORS[r.categoria], fontFamily: 'Montserrat,sans-serif', fontWeight: 700,
-                  marginBottom: 8,
-                }}>
-                  {CATEGORIA_LABELS[r.categoria]}
-                </span>
-
-                {r.ganador && (
-                  <div style={{ marginBottom: 6 }}>
-                    <span style={{ fontSize: 11, color: '#C9A84C', fontWeight: 700, fontFamily: 'Montserrat,sans-serif' }}>
-                      🏆 Ganador: {r.ganador}
-                    </span>
+                  {/* Foto del Local */}
+                  <div style={{ width: '100%', height: 140, borderRadius: 8, marginBottom: 14, overflow: 'hidden', position: 'relative', background: '#edf3fc' }}>
+                    <img 
+                      src={`/locales/${r.id}.jpg`} 
+                      alt={`Foto de ${r.nombre}`} 
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        if (e.currentTarget.nextElementSibling) {
+                          (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
+                        }
+                      }}
+                    />
+                    <div style={{
+                      display: 'none', width: '100%', height: '100%', 
+                      alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 6
+                    }}>
+                      <span style={{ fontSize: 36 }}>
+                        {r.categoria === 'puerto' ? 'Puerto' : r.categoria === 'centro' ? 'Centro' : r.categoria === 'chiringuito' ? 'Playa' : 'Postre'}
+                      </span>
+                      <span style={{ fontSize: 11, color: '#aaa', fontFamily: 'Montserrat,sans-serif' }}>Foto no disponible</span>
+                    </div>
                   </div>
-                )}
 
-                <h3 style={{ color: '#002366', fontFamily: '"Playfair Display",serif', fontSize: 16, marginBottom: 6, lineHeight: 1.3 }}>
-                  {r.nombre}
-                </h3>
-                <p style={{ fontSize: 13, color: '#666', marginBottom: 0, lineHeight: 1.6 }}>
-                  {r.descripcion.slice(0, 90)}…
-                </p>
-              </div>
-            </Link>
+                  {/* Badge categoría */}
+                  <span style={{
+                    display: 'inline-block', padding: '3px 10px', borderRadius: 20, fontSize: 11,
+                    background: CATEGORIA_COLORS[r.categoria] + '18',
+                    color: CATEGORIA_COLORS[r.categoria], fontFamily: 'Montserrat,sans-serif', fontWeight: 700,
+                    marginBottom: 8,
+                  }}>
+                    {CATEGORIA_LABELS[r.categoria]}
+                  </span>
+
+                  {r.ganador && (
+                    <div style={{ marginBottom: 6 }}>
+                      <span style={{ fontSize: 11, color: '#C9A84C', fontWeight: 700, fontFamily: 'Montserrat,sans-serif' }}>
+                        Ganador: {r.ganador}
+                      </span>
+                    </div>
+                  )}
+
+                  <h3 style={{ color: '#002366', fontFamily: '"Playfair Display",serif', fontSize: 16, marginBottom: 6, lineHeight: 1.3 }}>
+                    {r.nombre}
+                  </h3>
+                  <p style={{ fontSize: 13, color: '#666', marginBottom: 0, lineHeight: 1.6 }}>
+                    {r.descripcion.slice(0, 90)}…
+                  </p>
+                </div>
+              </Link>
+            </ScrollReveal>
           ))}
         </div>
       </section>

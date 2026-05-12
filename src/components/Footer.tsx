@@ -132,7 +132,7 @@ export default function Footer() {
             © {currentYear} Ruta de la Tapa de Garrucha 2027. Todos los derechos reservados.
           </p>
           <p className="text-sm text-gray-400">
-            Diseñado con ❤️ para la comunidad de Garrucha
+            Diseñado con cariño para la comunidad de Garrucha by <a href="https://instagram.com/alvarognnzlez" className="text-secondary hover:text-white font-bold transition-colors">@alvarognnzlez</a>
           </p>
         </div>
       </div>
